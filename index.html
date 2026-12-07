@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LP 3D</title>
+<meta name="description" content="">
+<meta name="theme-color" content="#f3eee8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fontes" rel="stylesheet" href="">
+<link rel="stylesheet" href="estilo.css">
+<script src="config.js"></script>
+<!-- three.js para o fundo 3D da abertura (só carrega se o config.js pedir fundo3d) -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="pular" href="#manifesto">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a class="topo-nome" id="topo-nome" href="#inicio"></a>
+  <a class="topo-cta" id="topo-cta" href="#fim"></a>
+</header>
+
+<main>
+  <!-- 1 · abertura: nome gigante, arcos em 3D, foto sem fundo, vidro e selos flutuando -->
+  <section class="abertura" id="inicio">
+    <div class="ab-fundo" aria-hidden="true"><i class="luz"></i><canvas id="fundo3d"></canvas></div>
+    <p class="ab-nome" aria-hidden="true"><span id="nome-gigante"></span></p>
+    <div class="palco3d" aria-hidden="true">
+      <div class="arcos"><i class="arco a1"></i><i class="arco a2"></i><i class="arco a3"></i></div>
+    </div>
+    <figure class="ab-foto"><img id="foto" alt="" fetchpriority="high" decoding="async"></figure>
+    <ul class="selos" id="selos" aria-hidden="true"></ul>
+    <div class="ab-vidro">
+      <p class="ab-prof" id="profissao"></p>
+      <h1 id="chamada"></h1>
+      <div class="ab-botoes" id="botoes"></div>
+    </div>
+    <p class="rolar" aria-hidden="true"><span></span>role</p>
+  </section>
+
+  <!-- 2 · manifesto: as palavras acendem conforme rola -->
+  <section class="manifesto" id="manifesto"><div class="cx"><p class="mf" id="mf"></p></div></section>
+
+  <!-- 3 · pilares: cartões de vidro que abrem em leque -->
+  <section class="pilares" id="pilares"><div class="cx"><h2 class="tit">Como eu trabalho</h2><div class="leque" id="leque"></div></div></section>
+
+  <!-- 4 · números que contam -->
+  <section class="numeros" id="numeros"><div class="cx nums" id="nums"></div></section>
+
+  <!-- 5 · lente: a segunda foto se abre num círculo -->
+  <section class="lente" id="lente"><div class="lente-pino"><div class="lente-img"><img id="foto-lente" alt="" loading="lazy" decoding="async"></div>
+    <p class="lente-t" id="lente-t"></p></div></section>
+
+  <!-- 6 · galeria que anda de lado -->
+  <section class="galeria" id="galeria"><div class="gal-pino"><h2 class="tit cx">Por dentro</h2><div class="trilho" id="trilho"></div></div></section>
+
+  <!-- 7 · fim: frase gigante + botão -->
+  <section class="fim" id="fim"><div class="cx">
+    <p class="fim-g" id="frase"></p>
+    <div class="ab-botoes fim-botoes" id="botoes-fim"></div>
+    <p class="rodape" id="rodape"></p>
+  </div></section>
+</main>
+
+<!-- animação: GSAP + ScrollTrigger (licença padrão GSAP, grátis), Lenis (MIT) e three.js (MIT), direto da CDN -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="cenas.js" defer></script>
+</body>
+</html>
